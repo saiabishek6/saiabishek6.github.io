@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Study: Track A — Automated LinkedIn Post Generator (n8n + Gemini) | Sai Abishek G</title>
+  <meta name="description" content="Production 7-node n8n workflow using Google Gemini Flash with Gemini 2.5 Pro fallback and LangChain Structured Output Parser JSON guardrails." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">SA</span><span>Sai Abishek G</span></a>
+      <nav class="nav-links" data-nav-links>
+        <a href="../index.html#work" class="active">Case Studies</a>
+        <a href="../index.html#videos">Video Reel</a>
+        <a href="../index.html#stack">AI Stack</a>
+        <a href="../resume.html">Resume</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle color theme">☾</button>
+        <a class="btn btn-primary btn-sm" href="../index.html#contact">Hire / Contact</a>
+        <button class="icon-btn mobile-menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="cs-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="../index.html">Portfolio</a> <span>/</span>
+        <a href="../index.html#work">Case Studies</a> <span>/</span>
+        <span>Own AI Agent Build</span>
+      </div>
+      <div class="case-top">
+        <span class="tag tag-accent">Production Build · n8n + Gemini API</span>
+        <span class="tag">LangChain Structured Output · Google Sheets</span>
+      </div>
+      <h1 class="cs-title">Track A: Automated LinkedIn Post Generator with Structured JSON Guardrails</h1>
+      <p class="cs-summary">
+        Engineered a resilient 7-node n8n AI content agent that turns simple brief submissions into hook-driven, tone-accurate LinkedIn posts—combining Gemini Flash speed, automatic Gemini 2.5 Pro fallback, strict 4-field JSON schema enforcement, and zero-touch Google Sheets logging.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-val">7 Nodes</div>
+          <div class="kpi-lbl">Clean linear n8n workflow with model fallback</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">~901 ms</div>
+          <div class="kpi-lbl">Verified data-prep latency on test execution</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">10 / 10</div>
+          <div class="kpi-lbl">QA checklist &amp; schema validation pass rate</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">4 Fields</div>
+          <div class="kpi-lbl">Strict JSON contract enforcing hook &amp; word count</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container cs-layout">
+    <aside class="cs-toc" aria-label="Table of contents">
+      <div class="cs-toc-title">On This Page</div>
+      <ul>
+        <li><a href="#problem">1. Operational Problem</a></li>
+        <li><a href="#pipeline">2. 7-Node n8n Pipeline</a></li>
+        <li><a href="#guardrails">3. Prompt &amp; JSON Guardrails</a></li>
+        <li><a href="#benchmark">4. Verified Test Output</a></li>
+      </ul>
+    </aside>
+
+    <article class="cs-content">
+      <section class="cs-section" id="problem">
+        <h2>1. The Operational Problem</h2>
+        <p>
+          Manual drafting of LinkedIn posts across multiple tones (Professional, Casual, Bold) and target audiences creates a velocity bottleneck—while naive single-prompt AI automations break downstream spreadsheets with markdown fences, inconsistent length, weak opening lines, or generic AI clichés.
+        </p>
+      </section>
+
+      <section class="cs-section" id="pipeline">
+        <h2>2. 7-Node Linear n8n Pipeline</h2>
+        <div class="diagram-card">
+          <svg viewBox="0 0 780 210" width="100%" role="img" aria-label="7-node n8n workflow diagram for Track A LinkedIn Post Generator">
+            <style>
+              .nbox { fill: var(--bg-subtle); stroke: var(--accent); stroke-width: 1.5; }
+              .sbox { fill: var(--bg-subtle); stroke: #b45309; stroke-width: 1.4; stroke-dasharray: 4 3; }
+              .nt { font: 700 11.5px 'Plus Jakarta Sans', sans-serif; fill: currentColor; }
+              .ns { font: 500 10px 'JetBrains Mono', monospace; fill: #687080; }
+              .ln { stroke: #0f766e; stroke-width: 1.8; fill: none; }
+            </style>
+            <!-- Main flow -->
+            <rect x="8" y="24" width="128" height="62" rx="8" class="nbox" />
+            <text x="18" y="48" class="ns">1. INTAKE</text>
+            <text x="18" y="68" class="nt">Google Form</text>
+            <line x1="136" y1="55" x2="162" y2="55" class="ln" />
+
+            <rect x="162" y="24" width="136" height="62" rx="8" class="nbox" />
+            <text x="172" y="48" class="ns">2. TRIGGER</text>
+            <text x="172" y="68" class="nt">Sheets Trigger</text>
+            <line x1="298" y1="55" x2="324" y2="55" class="ln" />
+
+            <rect x="324" y="24" width="154" height="62" rx="8" class="nbox" />
+            <text x="334" y="48" class="ns">3. LANGCHAIN AGENT</text>
+            <text x="334" y="68" class="nt">AI Content Agent</text>
+            <line x1="478" y1="55" x2="504" y2="55" class="ln" />
+
+            <rect x="504" y="24" width="126" height="62" rx="8" class="nbox" />
+            <text x="514" y="48" class="ns">4. TRANSFORM</text>
+            <text x="514" y="68" class="nt">Prepare Data</text>
+            <line x1="630" y1="55" x2="652" y2="55" class="ln" />
+
+            <rect x="652" y="24" width="120" height="62" rx="8" class="nbox" />
+            <text x="662" y="48" class="ns">5. OUTPUT</text>
+            <text x="662" y="68" class="nt">Log to Sheet</text>
+
+            <!-- Sub-nodes connected to AI Content Agent -->
+            <line x1="360" y1="86" x2="240" y2="128" class="ln" />
+            <line x1="400" y1="86" x2="400" y2="128" class="ln" />
+            <line x1="440" y1="86" x2="565" y2="128" class="ln" />
+
+            <rect x="145" y="128" width="185" height="58" rx="8" class="sbox" />
+            <text x="157" y="150" class="ns">PRIMARY LLM</text>
+            <text x="157" y="169" class="nt">Google Gemini Flash</text>
+
+            <rect x="342" y="128" width="160" height="58" rx="8" class="sbox" />
+            <text x="354" y="150" class="ns">AUTO FALLBACK</text>
+            <text x="354" y="169" class="nt">Gemini 2.5 Pro</text>
+
+            <rect x="514" y="128" width="210" height="58" rx="8" class="sbox" />
+            <text x="526" y="150" class="ns">SCHEMA GUARDRAIL</text>
+            <text x="526" y="169" class="nt">Structured Output Parser</text>
+          </svg>
+          <div class="diagram-caption">Production 7-node n8n workflow with primary/fallback model routing and deterministic JSON flattening into a 7-column Google Sheet.</div>
+        </div>
+      </section>
+
+      <section class="cs-section" id="guardrails">
+        <h2>3. Prompt Engineering &amp; Structured JSON Guardrails</h2>
+        <p>
+          To guarantee clean downstream ingestion into Google Sheets (`autoMapInputData`) without manual parsing errors, the LangChain AI Content Agent enforces both editorial rules (scroll-stopping hook, 150–250 words, exact tone match, closing engagement CTA, zero filler) and a strict 4-field JSON contract:
+        </p>
+        <pre class="code-block">{
+  "post_content": "string (150–250 words, formatted with line breaks and closing CTA)",
+  "word_count": "integer (verified word count of generated post)",
+  "tone_used": "Professional | Casual | Bold",
+  "hook": "string (isolated opening scroll-stopper line for A/B hook tracking)"
+}</pre>
+        <p>
+          The <code>Prepare Sheet Data</code> Set node flattens the nested JSON payload alongside the original intake metadata (topic, target audience, timestamp) so every run logs cleanly into a 7-column editorial calendar.
+        </p>
+      </section>
+
+      <section class="cs-section" id="benchmark">
+        <h2>4. Verified Benchmark &amp; QA Results</h2>
+        <ul>
+          <li><strong>Model Routing Reliability:</strong> Runs on <strong>Gemini Flash</strong> by default for low latency and minimal token cost, with automatic failover to <strong>Gemini 2.5 Pro</strong> on rate limits or schema retry failures.</li>
+          <li><strong>Sample Verification Run:</strong> Topic <em>"AI in Marketing"</em> (Casual tone) completed data preparation in <strong>~901 ms</strong>, generating a <strong>168-word</strong> structured post with isolated hook and clean 7-column spreadsheet logging.</li>
+          <li><strong>Quality Gate:</strong> Passed <strong>10/10</strong> end-to-end validation checks covering trigger accuracy, tone adherence, word-count bounds, JSON schema integrity, and append mapping.</li>
+        </ul>
+      </section>
+
+      <nav class="cs-nav" aria-label="Case study navigation">
+        <a class="cs-nav-card" href="ai-social-media-manager-saas.html">
+          <div class="cs-nav-dir">← Previous</div>
+          <div class="cs-nav-title">Chat-First AI Social Media Manager SaaS</div>
+        </a>
+        <a class="cs-nav-card" href="client-b-linkedin-growth-700k.html" style="text-align:right;">
+          <div class="cs-nav-dir">Next Case Study →</div>
+          <div class="cs-nav-title">Client B: 3K to 700K+ LinkedIn Growth</div>
+        </a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Sai Abishek G · Marketing AI Portfolio</span>
+      <span>Own production n8n + Gemini AI agent build.</span>
+    </div>
+  </footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

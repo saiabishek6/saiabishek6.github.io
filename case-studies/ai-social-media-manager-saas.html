@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Study: Chat-First AI Social Media Manager SaaS | Sai Abishek G</title>
+  <meta name="description" content="16-section n8n + Supabase + Claude/Gemini architecture blueprint and 13-section India-first SaaS validation report with unit economics and LTV:CAC modeling." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">SA</span><span>Sai Abishek G</span></a>
+      <nav class="nav-links" data-nav-links>
+        <a href="../index.html#work" class="active">Case Studies</a>
+        <a href="../index.html#videos">Video Reel</a>
+        <a href="../index.html#stack">AI Stack</a>
+        <a href="../resume.html">Resume</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle color theme">☾</button>
+        <a class="btn btn-primary btn-sm" href="../index.html#contact">Hire / Contact</a>
+        <button class="icon-btn mobile-menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="cs-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="../index.html">Portfolio</a> <span>/</span>
+        <a href="../index.html#work">Case Studies</a> <span>/</span>
+        <span>Own Product Architecture</span>
+      </div>
+      <div class="case-top">
+        <span class="tag tag-accent">Own Product · AI SaaS Architecture &amp; Validation</span>
+        <span class="tag">n8n · Supabase · Claude · Gemini</span>
+      </div>
+      <h1 class="cs-title">Chat-First AI Social Media Manager SaaS: Architecture &amp; Market Validation</h1>
+      <p class="cs-summary">
+        Architected an end-to-end 4-workflow no-code/low-code AI social media SaaS and executed an evidence-backed market validation study—narrowing a crowded global dashboard category into an India-first, WhatsApp-native, rupee-priced B2B2C wedge.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-val">₹1,325 Cr</div>
+          <div class="kpi-lbl">Modeled India annual SAM (SOM ₹1.3–6.6 Cr ARR)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">67% – 69%</div>
+          <div class="kpi-lbl">Optimised gross margin (up from 41% pilot)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">4.0×</div>
+          <div class="kpi-lbl">Modeled LTV:CAC at ₹2,499/mo base tier</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">4 Engines</div>
+          <div class="kpi-lbl">Modular n8n workflows + Supabase DB + Critic pass</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container cs-layout">
+    <aside class="cs-toc" aria-label="Table of contents">
+      <div class="cs-toc-title">On This Page</div>
+      <ul>
+        <li><a href="#problem">1. Market Gap</a></li>
+        <li><a href="#architecture">2. 4-Workflow Architecture</a></li>
+        <li><a href="#wedge">3. India-First Validation Wedge</a></li>
+        <li><a href="#economics">4. Unit Economics &amp; Gates</a></li>
+      </ul>
+    </aside>
+
+    <article class="cs-content">
+      <section class="cs-section" id="problem">
+        <h2>1. The Market Gap</h2>
+        <p>
+          Small and mid-sized businesses consistently cite lack of time (39% in India; 54% in the US), post ideas (30%), and design skills as their primary social media blockers—while retainers with freelancers or agencies cost ₹15,000–₹50,000/month.
+        </p>
+        <p>
+          Meanwhile, incumbent AI social tools are desktop dashboard-heavy, USD-priced, and generate generic off-brief posts that trigger audience skepticism (53% consumer distrust of obvious AI slop).
+        </p>
+      </section>
+
+      <section class="cs-section" id="architecture">
+        <h2>2. System Architecture (4 Modular n8n Workflows)</h2>
+        <p>
+          The 16-section build blueprint separates <strong>Brand Intelligence + Content Generation</strong> from <strong>Unified OAuth Publishing</strong>, orchestrated via n8n and backed by Supabase (Auth, Postgres, Storage):
+        </p>
+
+        <div class="diagram-card">
+          <svg viewBox="0 0 780 190" width="100%" role="img" aria-label="4-workflow n8n architecture for Chat-First AI Social Media Manager">
+            <style>
+              .box { fill: var(--bg-subtle); stroke: var(--accent); stroke-width: 1.5; }
+              .t1 { font: 700 12px 'Plus Jakarta Sans', sans-serif; fill: currentColor; }
+              .t2 { font: 500 10.5px 'JetBrains Mono', monospace; fill: #687080; }
+              .arr { stroke: #0f766e; stroke-width: 2; fill: none; }
+            </style>
+            <!-- WF 1 -->
+            <rect x="10" y="24" width="170" height="120" rx="10" class="box" />
+            <text x="24" y="50" class="t2">WORKFLOW 01</text>
+            <text x="24" y="72" class="t1">Brand Extraction</text>
+            <text x="24" y="94" class="t2">Jina Reader URL scrape</text>
+            <text x="24" y="110" class="t2">Claude/OpenAI →</text>
+            <text x="24" y="126" class="t2">Brand Profile JSON</text>
+            <line x1="180" y1="84" x2="208" y2="84" class="arr" />
+
+            <!-- WF 2 -->
+            <rect x="208" y="24" width="175" height="120" rx="10" class="box" />
+            <text x="222" y="50" class="t2">WORKFLOW 02</text>
+            <text x="222" y="72" class="t1">Chat Brain + Critic</text>
+            <text x="222" y="94" class="t2">Intent router (Replit UI</text>
+            <text x="222" y="110" class="t2">/ WhatsApp / Vapi voice)</text>
+            <text x="222" y="126" class="t2">+ Self-Critic QA Pass</text>
+            <line x1="383" y1="84" x2="411" y2="84" class="arr" />
+
+            <!-- WF 3 -->
+            <rect x="411" y="24" width="170" height="120" rx="10" class="box" />
+            <text x="425" y="50" class="t2">WORKFLOW 03</text>
+            <text x="425" y="72" class="t1">Visual &amp; Poster Gen</text>
+            <text x="425" y="94" class="t2">Gemini / OpenAI Image</text>
+            <text x="425" y="110" class="t2">+ Bannerbear / Placid</text>
+            <text x="425" y="126" class="t2">Brand-Locked Templates</text>
+            <line x1="581" y1="84" x2="609" y2="84" class="arr" />
+
+            <!-- WF 4 -->
+            <rect x="609" y="24" width="160" height="120" rx="10" class="box" />
+            <text x="623" y="50" class="t2">WORKFLOW 04</text>
+            <text x="623" y="72" class="t1">OAuth Publishing</text>
+            <text x="623" y="94" class="t2">Ayrshare / Upload-Post</text>
+            <text x="623" y="110" class="t2">Schedule &amp; Multi-Post</text>
+            <text x="623" y="126" class="t2">Supabase State Sync</text>
+
+            <text x="10" y="174" class="t2">DATA &amp; AUTH BACKBONE: Supabase (Postgres Brand JSON + Assets Storage + Auth) · Planned Voice Layer: Vapi</text>
+          </svg>
+          <div class="diagram-caption">Modular 4-workflow n8n orchestration separating brand context, critic-verified copywriting, template-locked visual rendering, and OAuth scheduling.</div>
+        </div>
+      </section>
+
+      <section class="cs-section" id="wedge">
+        <h2>3. India-First Validation Wedge</h2>
+        <p>
+          Benchmarking 6 global AI social competitors revealed that competing head-to-head on US desktop dashboards is a race to the bottom. The 13-section Validation Report reframed the GTM around three defensible differentiators:
+        </p>
+        <ul>
+          <li><strong>WhatsApp-Native Chat UX:</strong> Meets Indian MSMEs where 97% already operate daily—approving copy and festival creatives in chat rather than learning another SaaS dashboard.</li>
+          <li><strong>Festival-Aware &amp; Rupee-Priced:</strong> Built-in regional Indian festival calendars and transparent INR tiers (₹2,499/mo base; ₹7,999/mo agency/growth).</li>
+          <li><strong>B2B2C Agency Distribution:</strong> Selling first to freelance social media managers and boutique agencies who manage 5–15 SMB accounts each, lowering blended CAC.</li>
+        </ul>
+      </section>
+
+      <section class="cs-section" id="economics">
+        <h2>4. Unit Economics &amp; Go/No-Go Validation Gates</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Scenario / Tier</th>
+                <th>Monthly Price</th>
+                <th>Variable Cost (20 Post Sets)</th>
+                <th>Gross Margin</th>
+                <th>Key Driver</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Pilot Base Tier (Unoptimised)</td>
+                <td>₹2,499 / mo</td>
+                <td>₹1,432 / mo</td>
+                <td>41%</td>
+                <td>Full-price image/LLM + third-party OAuth API</td>
+              </tr>
+              <tr class="highlight-row">
+                <td>Optimised Base Tier</td>
+                <td>₹2,499 / mo</td>
+                <td>₹774 / mo</td>
+                <td>67% (LTV:CAC 4.0×)</td>
+                <td>Model routing (Flash + Pro critic) &amp; template caching</td>
+              </tr>
+              <tr>
+                <td>Agency / Growth Tier</td>
+                <td>₹7,999 / mo</td>
+                <td>Multi-brand pooled</td>
+                <td>69%</td>
+                <td>Higher ARPU absorbing fixed publishing overhead</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <strong>Strict Go/No-Go Gate Before Full Build:</strong> Acquire <strong>≥10 paid pilot customers at ≥₹1,999/mo</strong> with <strong>≥70% Month-2 retention</strong> via a concierge/n8n pilot before investing in custom web-app engineering.
+        </div>
+      </section>
+
+      <nav class="cs-nav" aria-label="Case study navigation">
+        <a class="cs-nav-card" href="client-a-ai-gtm-simulation.html">
+          <div class="cs-nav-dir">← Previous</div>
+          <div class="cs-nav-title">Client A: AI GTM &amp; 1,000-Customer Simulation</div>
+        </a>
+        <a class="cs-nav-card" href="track-a-linkedin-ai-agent.html" style="text-align:right;">
+          <div class="cs-nav-dir">Next Case Study →</div>
+          <div class="cs-nav-title">Track A: Automated LinkedIn Post Generator</div>
+        </a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Sai Abishek G · Marketing AI Portfolio</span>
+      <span>Own product architecture &amp; market validation study.</span>
+    </div>
+  </footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
