@@ -10,19 +10,19 @@ Zero-build, static HTML/CSS/JS portfolio engineered for **Marketing AI, Marketin
 
 ## Quick Publish to GitHub Pages (2 Minutes)
 
-### Option A — Root User Site (`https://jaibhairavicreation-alt.github.io/`)
-1. Create a new **public** repository on GitHub named **`jaibhairavicreation-alt.github.io`** (or `<your-username>.github.io` if using another GitHub account).
+### Option A — Root User Site (`https://saiabishek6.github.io/`)
+1. Create a new **public** repository on GitHub named **`saiabishek6.github.io`** (or `<your-username>.github.io` if using another GitHub account).
 2. Inside this `sai-abishek-portfolio/` folder, run:
    ```powershell
    git init
    git branch -M main
    git add .
    git commit -m "Launch Marketing AI portfolio and 8 anonymized case studies"
-   git remote add origin https://github.com/jaibhairavicreation-alt/jaibhairavicreation-alt.github.io.git
+   git remote add origin https://github.com/saiabishek6/saiabishek6.github.io.git
    git push -u origin main
    ```
 3. In GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch (`main` / `/ (root)`)**. Your site goes live in ~60 seconds.
 
 ### Option B — Bonus GitHub Profile README
-1. Create a public repo named exactly after your GitHub username (e.g., `jaibhairavicreation-alt/jaibhairavicreation-alt`).
+1. Create a public repo named exactly after your GitHub username (e.g., `saiabishek6/saiabishek6`).
 2. Copy the contents of [`GITHUB_PROFILE_README.md`](GITHUB_PROFILE_README.md) into that repo's `README.md` (update the URLs if you deploy under a different username or repo name).
